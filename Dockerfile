@@ -19,4 +19,4 @@ COPY . .
 EXPOSE 8000
 
 # Команда запуска Django-сервера при старте контейнера (аналог ENTRYPOINT)
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "cardatabase.wsgi:application"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn --bind 0.0.0.0:${PORT:-8000} cardatabase.wsgi:application"]
